@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block page_heading %}Profile{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="surface-card p-4 text-center">
+      <div class="avatar-circle avatar-circle-lg mx-auto mb-3">{{ user.initials }}</div>
+      <h4 class="fw-bold mb-1">{{ user.first_name }}</h4>
+      <p class="small mb-4" style="color: var(--text-muted);">{{ user.email }}</p>
+
+      <div class="text-start border-top pt-3" style="border-color: var(--border-warm) !important;">
+        <div class="d-flex justify-content-between py-2">
+          <span style="color: var(--text-secondary);">Gender</span>
+          <span class="fw-semibold">{{ user.gender }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span style="color: var(--text-secondary);">Phone Number</span>
+          <span class="fw-semibold">{{ user.number or '—' }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span style="color: var(--text-secondary);">Member Since</span>
+          <span class="fw-semibold">{{ user.created_at.strftime('%d %b %Y') if user.created_at else '—' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="surface-card p-4">
+      <h6 class="fw-bold mb-3">Account Activity Summary</h6>
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <div class="p-3 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--border-warm);">
+            <div class="small" style="color: var(--text-muted);">Linked Accounts</div>
+            <div class="fs-4 fw-bold amount-num">{{ account_count }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="p-3 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--border-warm);">
+            <div class="small" style="color: var(--text-muted);">Total Transactions</div>
+            <div class="fs-4 fw-bold amount-num">{{ tx_count }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="p-3 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--border-warm);">
+            <div class="small" style="color: var(--text-muted);">Combined Balance</div>
+            <div class="fs-4 fw-bold amount-num" style="color: var(--emerald-800);">₹{{ "{:,.2f}".format(summary.total_account_balance) }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="p-3 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--border-warm);">
+            <div class="small" style="color: var(--text-muted);">Savings Rate</div>
+            <div class="fs-4 fw-bold amount-num">{{ summary.savings_rate }}%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

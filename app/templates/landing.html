@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% set public_layout = true %}
+{% block title %}Spendly — Calm, Intelligent Expense Tracking{% endblock %}
+
+{% block public_content %}
+<section class="py-5" style="padding-top: 4.5rem !important; padding-bottom: 4rem !important;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="pill-sage d-inline-block mb-3">
+          <i class="bi bi-sparkles me-1"></i> AI-Powered Personal Finance
+        </span>
+        <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -0.03em; line-height: 1.15;">
+          Clarity for every rupee you earn and spend.
+        </h1>
+        <p class="lead mb-4" style="color: var(--text-secondary);">
+          Track multiple accounts in real time, spot unusual spending spikes with Z-score anomaly detection, and forecast your next 7 days with linear regression.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('auth.sign_up') }}" class="btn btn-emerald px-4 py-2">
+            Create Free Account <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-warm-outline px-4 py-2">
+            Sign In
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="surface-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-semibold" style="color: var(--text-secondary);">Net Balance Snapshot</span>
+            <span class="pill-income">+18.4% Savings</span>
+          </div>
+          <div class="amount-num fw-bold mb-4" style="font-size: 2.25rem; color: var(--emerald-900);">
+            ₹ 1,42,850.00
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="p-3 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--border-warm);">
+                <div class="small" style="color: var(--text-muted);">Monthly Income</div>
+                <div class="fw-bold amount-num fs-5" style="color: var(--income-text);">+ ₹85,000</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--border-warm);">
+                <div class="small" style="color: var(--text-muted);">Monthly Expense</div>
+                <div class="fw-bold amount-num fs-5" style="color: var(--expense-text);">− ₹31,420</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 border-top" style="border-color: var(--border-warm) !important;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="kpi-icon kpi-icon-emerald mb-3"><i class="bi bi-wallet2"></i></div>
+          <h5 class="fw-bold">Synced Accounts</h5>
+          <p class="mb-0 small" style="color: var(--text-secondary);">
+            Link Bank, UPI, Cash, and Card accounts. Every income or expense automatically updates your real balance.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="kpi-icon kpi-icon-income mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5 class="fw-bold">AI Spending Forecast</h5>
+          <p class="mb-0 small" style="color: var(--text-secondary);">
+            Built-in NumPy linear regression analyzes your 60-day trend and projects your upcoming week's spend.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="kpi-icon kpi-icon-expense mb-3"><i class="bi bi-shield-exclamation"></i></div>
+          <h5 class="fw-bold">Anomaly Detection</h5>
+          <p class="mb-0 small" style="color: var(--text-secondary);">
+            Statistical Z-score detection highlights sudden spending spikes before they derail your monthly budget.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

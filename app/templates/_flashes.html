@@ -1,0 +1,14 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert {{ 'alert-coral' if category == 'error' else 'alert-emerald' }} alert-dismissible fade show d-flex align-items-center justify-content-between mb-3"
+           role="alert" data-auto-dismiss="true">
+        <div>
+          <i class="bi {{ 'bi-exclamation-circle' if category == 'error' else 'bi-check-circle' }} me-2"></i>
+          {{ message }}
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}

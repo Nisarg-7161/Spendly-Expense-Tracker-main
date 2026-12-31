@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set public_layout = not current_user.is_authenticated %}
+{% block title %}About{% endblock %}
+{% block page_heading %}About Spendly{% endblock %}
+
+{% set content_body %}
+<div class="surface-card p-4 p-md-5 mb-4">
+  <span class="pill-sage d-inline-block mb-3">About Spendly</span>
+  <h2 class="fw-bold mb-3">Designed for calm, transparent personal finance.</h2>
+  <p style="color: var(--text-secondary); max-width: 720px;">
+    Spendly is a clean, full-stack Flask expense management system built to help individuals track accounts,
+    categorize cash flow, export reports, and understand spending habits through lightweight AI analytics.
+  </p>
+  <hr style="border-color: var(--border-warm);" class="my-4" />
+  <div class="row g-4">
+    <div class="col-md-4">
+      <h6 class="fw-bold">Backend Stack</h6>
+      <p class="small mb-0" style="color: var(--text-secondary);">Flask App Factory, SQLAlchemy ORM, Flask-Login, and SQLite with atomic account balance syncing.</p>
+    </div>
+    <div class="col-md-4">
+      <h6 class="fw-bold">AI &amp; Analytics</h6>
+      <p class="small mb-0" style="color: var(--text-secondary);">NumPy Linear Regression for 7-day forecasts and Z-score anomaly detection, rendered interactively via Chart.js.</p>
+    </div>
+    <div class="col-md-4">
+      <h6 class="fw-bold">Design System</h6>
+      <p class="small mb-0" style="color: var(--text-secondary);">Warm Alabaster &amp; Deep Emerald editorial theme crafted for effortless readability.</p>
+    </div>
+  </div>
+</div>
+{% endset %}
+
+{% block content %}{{ content_body }}{% endblock %}
+{% block public_content %}<div class="container py-4">{{ content_body }}</div>{% endblock %}

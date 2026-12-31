@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block page_heading %}Accounts{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-emerald btn-sm" onclick="openAddModal()">
+  <i class="bi bi-plus-lg me-1"></i> Add Account
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="surface-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div>
+    <div class="kpi-label mb-1">Combined Account Balance</div>
+    <div class="kpi-value amount-num" style="color: var(--emerald-900);">₹{{ "{:,.2f}".format(total_balance) }}</div>
+  </div>
+  <div class="small" style="color: var(--text-secondary);">
+    Balances update automatically whenever you record or delete a linked transaction.
+  </div>
+</div>
+
+<div class="row g-3">
+  {% for account in accounts %}
+  <div class="col-md-6 col-xl-4">
+    <div class="surface-card p-4 h-100 d-flex flex-column justify-content-between account-card"
+         data-id="{{ account.id }}"
+         data-name="{{ account.name|e }}"
+         data-number="{{ account.number|e }}"
+         data-type="{{ account.type|e }}"
+         data-balance="{{ account.balance }}">
+      <div>
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="kpi-icon kpi-icon-emerald">
+            {% if account.type == 'Bank' %}<i class="bi bi-bank"></i>
+            {% elif account.type == 'UPI' %}<i class="bi bi-phone"></i>
+            {% elif account.type == 'Card' %}<i class="bi bi-credit-card"></i>
+            {% elif account.type == 'Cash' %}<i class="bi bi-cash-stack"></i>
+            {% elif account.type == 'Savings' %}<i class="bi bi-piggy-bank"></i>
+            {% else %}<i class="bi bi-wallet2"></i>{% endif %}
+          </div>
+          <span class="pill-sage">{{ account.type }}</span>
+        </div>
+
+        <h5 class="fw-bold mb-1">{{ account.name }}</h5>
+        <div class="small mb-3" style="color: var(--text-muted);">{{ account.number }}</div>
+        <div class="fs-4 fw-bold amount-num mb-3">₹{{ "{:,.2f}".format(account.balance) }}</div>
+      </div>
+
+      <div class="d-flex gap-2 pt-3 border-top" style="border-color: var(--border-warm) !important;">
+        <button type="button" class="btn btn-warm-outline btn-sm flex-fill edit-account-btn">
+          <i class="bi bi-pencil me-1"></i> Edit
+        </button>
+        <form method="post" action="{{ url_for('accounts.delete', account_id=account.id) }}"
+              class="flex-fill" onsubmit="return confirm('Delete this account? Existing transactions will keep their history.');">
+          <button type="submit" class="btn btn-warm-outline btn-sm text-danger w-100">
+            <i class="bi bi-trash me-1"></i> Delete
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="surface-card p-5 text-center" style="color: var(--text-muted);">
+      No accounts yet. Click <strong>+ Add Account</strong> to create your first bank, cash, or UPI wallet.
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Add / Edit Account Modal -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-2">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold"><span id="modalTitle">Add</span> Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="accountForm" method="post" action="{{ url_for('accounts.index') }}">
+        <div class="modal-body pt-0">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Account Name</label>
+            <input type="text" name="name" id="accName" class="form-control" placeholder="e.g. HDFC Savings" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Account Number / Note (Optional)</label>
+            <input type="text" name="number" id="accNumber" class="form-control" placeholder="e.g. ****1234" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Type</label>
+            <select name="type" id="accType" class="form-select">
+              <option value="Bank">Bank</option>
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Savings">Savings</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Current Balance (₹)</label>
+            <input type="number" name="balance" id="accAmount" step="0.01" class="form-control" placeholder="10000.00" required />
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-warm-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-emerald">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const accountForm = document.getElementById("accountForm");
+  const accountModal = new bootstrap.Modal(document.getElementById("accountModal"));
+
+  function openAddModal() {
+    document.getElementById("modalTitle").textContent = "Add";
+    accountForm.action = "{{ url_for('accounts.index') }}";
+    document.getElementById("accName").value = "";
+    document.getElementById("accNumber").value = "";
+    document.getElementById("accType").value = "Bank";
+    document.getElementById("accAmount").value = "";
+    accountModal.show();
+  }
+
+  document.querySelectorAll(".edit-account-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".account-card");
+      if (!card) return;
+      document.getElementById("modalTitle").textContent = "Edit";
+      accountForm.action = "/accounts/update/" + card.dataset.id;
+      document.getElementById("accName").value = card.dataset.name || "";
+      document.getElementById("accNumber").value = card.dataset.number === "—" ? "" : card.dataset.number;
+      document.getElementById("accType").value = card.dataset.type || "General";
+      document.getElementById("accAmount").value = card.dataset.balance;
+      accountModal.show();
+    });
+  });
+</script>
+{% endblock %}
